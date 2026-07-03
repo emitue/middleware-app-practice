@@ -19,3 +19,8 @@ Route::get('/', function () {
 });
 // 管理者ページ（ミドルウェア未適用 - 受講生が実装する）
 Route::get('/admin', [AdminController::class, 'index']);
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index']);
+    Route::get('/admin/users', [AdminController::class, 'users']);
+});
